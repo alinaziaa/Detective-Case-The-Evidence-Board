@@ -1,0 +1,459 @@
+{
+  "cases": [
+    {
+      "id": "observatory_cipher",
+      "level": 4,
+      "title": "The Observatory Cipher",
+      "difficulty": "Advanced",
+      "description": "A priceless brass star chart has vanished from the university observatory. Follow the access records and workshop traces.",
+      "art_style": "vector",
+      "scene": "observatory",
+      "location_name": "North Observatory",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "access",
+      "solution_suspect": "elias",
+      "accusation_prompt": "Who stole the brass star chart?",
+      "motive": "Elias stole the chart to sell it to a private collector and cover his mounting debts.",
+      "solution_summary": "The service log places Elias inside after closing. Brass dust and a copied star map connect him to the display case, while the parcel receipt reveals where he planned to sell the original.",
+      "hotspots": [
+        {"clue_id": "case_screws", "name": "Display case", "rect": [230, 340, 110, 82]},
+        {"clue_id": "service_log", "name": "Entry terminal", "rect": [980, 380, 110, 82]},
+        {"clue_id": "star_copy", "name": "Drafting table", "rect": [530, 405, 110, 82]},
+        {"clue_id": "brass_dust", "name": "Workshop gloves", "rect": [790, 245, 110, 82]},
+        {"clue_id": "service_key", "name": "Key cabinet", "rect": [170, 175, 110, 82]},
+        {"clue_id": "parcel_receipt", "name": "Packing desk", "rect": [1050, 170, 110, 82]}
+      ],
+      "clues": [
+        {"id": "case_screws", "name": "Fresh Case Screws", "image": "", "icon": "key", "description": "The star chart's display case was opened with a narrow workshop driver. The lock itself is undamaged.", "analysis": "The thief used a tool rather than forcing the case, suggesting someone familiar with the observatory workshop.", "location": "Display case", "type": "Physical evidence", "related_suspects": ["elias"], "importance": "Critical", "explanation": "The tool marks match the narrow driver assigned to Elias."},
+        {"id": "service_log", "name": "After-hours Entry Log", "image": "", "icon": "document", "description": "The access terminal records Elias's staff badge entering at 9:12 PM, long after the observatory closed.", "analysis": "Elias said he left before closing, but his badge was used after hours.", "location": "Entry terminal", "type": "Digital record", "related_suspects": ["elias"], "importance": "Critical", "explanation": "The badge log contradicts Elias's claim that he had left."},
+        {"id": "star_copy", "name": "Hand-drawn Star Map", "image": "", "icon": "document", "description": "A fresh pencil copy of the rare chart is hidden beneath the drafting table.", "analysis": "The copy would help a buyer verify the original and was drawn in Elias's distinctive workshop pencil.", "location": "Drafting table", "type": "Written evidence", "related_suspects": ["elias"], "importance": "High", "explanation": "The copied chart links Elias to planning the theft."},
+        {"id": "brass_dust", "name": "Brass Dust on Gloves", "image": "", "icon": "sample", "description": "Fine brass dust is embedded in the fingertips of Elias's workshop gloves.", "analysis": "The display case's inner rim is brass, and the same residue is visible there.", "location": "Workshop bench", "type": "Trace evidence", "related_suspects": ["elias"], "importance": "Critical", "explanation": "The residue ties Elias's gloves to the opened display case."},
+        {"id": "service_key", "name": "Unreturned Service Key", "image": "", "icon": "key", "description": "The spare cabinet key was signed out under Elias's name but was never checked back in.", "analysis": "The key could open the workshop and storage rooms without triggering the public alarm.", "location": "Key cabinet", "type": "Access record", "related_suspects": ["elias"], "importance": "High", "explanation": "Elias had unlogged access to the rooms along the chart's removal route."},
+        {"id": "parcel_receipt", "name": "Collector Parcel Receipt", "image": "", "icon": "receipt", "description": "A prepaid parcel addressed to a private collector is ready for collection under Elias's initials.", "analysis": "The parcel was booked for the morning after the chart disappeared.", "location": "Packing desk", "type": "Document", "related_suspects": ["elias"], "importance": "Critical", "explanation": "The receipt provides a buyer and a reason for taking the chart."}
+      ],
+      "suspects": [
+        {"id": "nora", "name": "Nora Vale", "occupation": "Observatory Curator", "profile": "The curator responsible for the star chart collection and visitor schedule.", "motive": "She wants the chart preserved and reported the loss immediately.", "alibi": "She was giving a public lecture in the main hall.", "statement": "I locked the display before the lecture and did not return.", "image": ""},
+        {"id": "elias", "name": "Elias Ward", "occupation": "Workshop Technician", "profile": "A skilled repair technician with access to the display tools and service rooms.", "motive": "He owes money to a private lender and recently asked about the chart's value.", "alibi": "He says he left before closing and never handled the display.", "statement": "My badge and tools stayed in the workshop after I left.", "image": ""},
+        {"id": "zara", "name": "Zara Noor", "occupation": "Astronomy Student", "profile": "A student who stayed late to finish a telescope calibration assignment.", "motive": "She admires the chart but has no known reason to sell it.", "alibi": "She signed out at 8:45 PM and went home.", "statement": "I only used the telescope room and did not touch the collection.", "image": ""}
+      ],
+      "questions": [
+        {"id": "access", "text": "Who entered the observatory after closing?", "responses": {"nora": "I was at the public lecture.", "elias": "No one used my badge after I left.", "zara": "I signed out before nine."}},
+        {"id": "tools", "text": "Did you handle the display case?", "responses": {"nora": "I locked it before my lecture.", "elias": "I never opened the case.", "zara": "I did not go near the display."}},
+        {"id": "chart", "text": "Did you make a copy of the chart?", "responses": {"nora": "I keep the official catalogue copy in my office.", "elias": "I did not draw or copy the chart.", "zara": "I was working on telescope calibration."}},
+        {"id": "parcel", "text": "Do you know about a parcel for a collector?", "responses": {"nora": "No parcel was approved by the observatory.", "elias": "I have no connection to that shipment.", "zara": "I did not arrange any delivery."}}
+      ],
+      "contradictions": [
+        {"id": "elias_badge_denial", "suspect_id": "elias", "clue_id": "service_log", "statement_id": "access", "explanation": "Elias denies using his badge, but the terminal records his entry after closing."},
+        {"id": "elias_case_denial", "suspect_id": "elias", "clue_id": "brass_dust", "statement_id": "tools", "explanation": "Brass residue on Elias's gloves links him to the opened display case."},
+        {"id": "elias_copy_denial", "suspect_id": "elias", "clue_id": "star_copy", "statement_id": "chart", "explanation": "The hidden hand-drawn copy contradicts Elias's denial that he copied the chart."},
+        {"id": "elias_parcel_denial", "suspect_id": "elias", "clue_id": "parcel_receipt", "statement_id": "parcel", "explanation": "The collector parcel booked under Elias's initials contradicts his denial of a shipment."}
+      ],
+      "correct_connections": [
+        {"a": "case_screws", "b": "elias", "explanation": "The case was opened with a workshop driver assigned to Elias."},
+        {"a": "service_log", "b": "elias", "explanation": "Elias's badge entered the observatory after closing."},
+        {"a": "star_copy", "b": "elias", "explanation": "The hidden copy shows Elias planned the chart's removal."},
+        {"a": "brass_dust", "b": "elias", "explanation": "Brass dust on Elias's gloves matches the display case."},
+        {"a": "service_key", "b": "elias", "explanation": "Elias signed out the unreturned service key."},
+        {"a": "parcel_receipt", "b": "elias", "explanation": "The receipt links Elias to a private buyer for the stolen chart."}
+      ],
+      "timeline_events": [
+        {"id": "lecture", "text": "8:30 PM - Nora begins the public lecture"},
+        {"id": "student_exit", "text": "8:45 PM - Zara signs out of the observatory"},
+        {"id": "badge_entry", "text": "9:12 PM - Elias's badge opens the staff entrance"},
+        {"id": "case_opened", "text": "9:20 PM - The display case is opened"},
+        {"id": "parcel_booked", "text": "9:40 PM - A parcel for a private collector is booked"}
+      ],
+      "timeline_correct": ["lecture", "student_exit", "badge_entry", "case_opened", "parcel_booked"]
+    },
+    {
+      "id": "glasshouse_orchid",
+      "level": 5,
+      "title": "The Glasshouse Orchid",
+      "difficulty": "Advanced",
+      "description": "A rare orchid disappears from a locked university greenhouse just before a conservation review. Find out who moved it and why.",
+      "art_style": "vector",
+      "scene": "greenhouse",
+      "location_name": "University Glasshouse",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "plant",
+      "solution_suspect": "rehan",
+      "accusation_prompt": "Who took the rare orchid?",
+      "motive": "Rehan took the orchid to sell it to a collector after learning the greenhouse collection was about to lose its funding.",
+      "solution_summary": "The greenhouse sensor and watering ledger place Rehan inside after hours. Soil on his boots matches the orchid bed, and the relabelled pot and courier slip point to his planned sale.",
+      "hotspots": [
+        {"clue_id": "empty_pot", "name": "Orchid bench", "rect": [235, 350, 110, 82]},
+        {"clue_id": "sensor_log", "name": "Door sensor", "rect": [1020, 350, 110, 82]},
+        {"clue_id": "watering_ledger", "name": "Garden desk", "rect": [530, 400, 110, 82]},
+        {"clue_id": "soil_boots", "name": "Potting area", "rect": [785, 235, 110, 82]},
+        {"clue_id": "relabelled_tag", "name": "Plant tags", "rect": [165, 175, 110, 82]},
+        {"clue_id": "courier_slip", "name": "Packing station", "rect": [1050, 175, 110, 82]}
+      ],
+      "clues": [
+        {"id": "empty_pot", "name": "Empty Orchid Pot", "image": "", "icon": "plant", "description": "The rare blue orchid is missing, but its pot was lifted carefully without damaging the roots.", "analysis": "The plant was prepared for transport rather than discarded during routine gardening.", "location": "Orchid bench", "type": "Physical evidence", "related_suspects": ["rehan"], "importance": "Critical", "explanation": "The clean removal matches the padded carrier listed on Rehan's work order."},
+        {"id": "sensor_log", "name": "Door Sensor Log", "image": "", "icon": "document", "description": "The greenhouse door opened at 10:18 PM using Rehan's maintenance code.", "analysis": "The greenhouse had been closed for the night, and no work was scheduled.", "location": "Greenhouse entrance", "type": "Digital record", "related_suspects": ["rehan"], "importance": "Critical", "explanation": "Rehan's access code places him inside after closing."},
+        {"id": "watering_ledger", "name": "Altered Watering Ledger", "image": "", "icon": "document", "description": "A page was changed to claim the orchid needed isolation on the night it vanished.", "analysis": "The original entry beneath the correction says the plant was healthy and ready for review.", "location": "Garden desk", "type": "Written record", "related_suspects": ["rehan"], "importance": "High", "explanation": "The alteration gave Rehan a false reason to move the orchid."},
+        {"id": "soil_boots", "name": "Soil on Work Boots", "image": "", "icon": "sample", "description": "Fresh white potting soil is stuck to Rehan's boots and matches the orchid's container.", "analysis": "The other greenhouse paths use dark gravel, not the white orchid mix.", "location": "Potting area", "type": "Trace evidence", "related_suspects": ["rehan"], "importance": "High", "explanation": "The matching soil connects Rehan to the orchid bench."},
+        {"id": "relabelled_tag", "name": "Swapped Plant Tag", "image": "", "icon": "document", "description": "A common orchid tag was placed in the rare orchid's empty pot; the handwriting matches Rehan's ledger notes.", "analysis": "The false tag was meant to make the missing plant harder to notice during a quick count.", "location": "Orchid bench", "type": "Document", "related_suspects": ["rehan"], "importance": "Critical", "explanation": "The tag swap shows Rehan tried to disguise the missing specimen."},
+        {"id": "courier_slip", "name": "Private Courier Slip", "image": "", "icon": "receipt", "description": "A same-night pickup is booked for a private collector, with Rehan listed as the sender.", "analysis": "The pickup time follows the greenhouse sensor entry by less than an hour.", "location": "Packing station", "type": "Document", "related_suspects": ["rehan"], "importance": "Critical", "explanation": "The slip links Rehan to the planned sale of the orchid."}
+      ],
+      "suspects": [
+        {"id": "amina", "name": "Dr. Amina Shah", "occupation": "Botanist", "profile": "The botanist who bred the rare orchid and maintains its conservation records.", "motive": "She has spent years protecting the collection and reported the orchid missing.", "alibi": "She was attending a conservation board meeting across campus.", "statement": "The orchid was healthy and secure when I left.", "image": ""},
+        {"id": "rehan", "name": "Rehan Malik", "occupation": "Greenhouse Caretaker", "profile": "The caretaker with after-hours access to the greenhouse and its plant records.", "motive": "He was told the greenhouse might lose funding and recently asked collectors about rare plants.", "alibi": "He says he completed his rounds before closing and went home.", "statement": "I did not enter the greenhouse after my shift.", "image": ""},
+        {"id": "sana", "name": "Sana Iqbal", "occupation": "Nature Photographer", "profile": "A visiting photographer who documented the orchid collection for a university exhibit.", "motive": "She wanted a striking photograph but had no permission to remove any plants.", "alibi": "She returned her visitor badge before the glasshouse closed.", "statement": "I photographed the orchid but never handled it.", "image": ""}
+      ],
+      "questions": [
+        {"id": "plant", "text": "What happened to the orchid?", "responses": {"amina": "It was healthy at the end of my review.", "rehan": "I did not move it after my shift.", "sana": "I photographed it and left it on the bench."}},
+        {"id": "door", "text": "Who entered the glasshouse after closing?", "responses": {"amina": "I was at the board meeting.", "rehan": "My code was not used after closing.", "sana": "My visitor badge was returned before closing."}},
+        {"id": "ledger", "text": "Why was the watering record changed?", "responses": {"amina": "I did not authorize a change to the record.", "rehan": "I did not edit the orchid's care notes.", "sana": "I never used the garden desk."}},
+        {"id": "courier", "text": "Do you know about a private plant pickup?", "responses": {"amina": "The university did not arrange a pickup.", "rehan": "I did not book a courier for the orchid.", "sana": "I left without arranging any delivery."}}
+      ],
+      "contradictions": [
+        {"id": "rehan_sensor_denial", "suspect_id": "rehan", "clue_id": "sensor_log", "statement_id": "door", "explanation": "The sensor log records Rehan's code after closing, contradicting his account."},
+        {"id": "rehan_ledger_denial", "suspect_id": "rehan", "clue_id": "watering_ledger", "statement_id": "ledger", "explanation": "The altered watering entry contradicts Rehan's denial of editing the care record."},
+        {"id": "rehan_tag_denial", "suspect_id": "rehan", "clue_id": "relabelled_tag", "statement_id": "plant", "explanation": "The swapped tag shows the orchid was handled and concealed."},
+        {"id": "rehan_courier_denial", "suspect_id": "rehan", "clue_id": "courier_slip", "statement_id": "courier", "explanation": "The courier slip names Rehan as sender, contradicting his denial."}
+      ],
+      "correct_connections": [
+        {"a": "empty_pot", "b": "rehan", "explanation": "The pot was prepared for transport using Rehan's padded carrier."},
+        {"a": "sensor_log", "b": "rehan", "explanation": "Rehan's access code opened the greenhouse after closing."},
+        {"a": "watering_ledger", "b": "rehan", "explanation": "The altered care record gave Rehan a false excuse to move the orchid."},
+        {"a": "soil_boots", "b": "rehan", "explanation": "Matching potting soil connects Rehan to the orchid bed."},
+        {"a": "relabelled_tag", "b": "rehan", "explanation": "The swapped tag was written in Rehan's handwriting."},
+        {"a": "courier_slip", "b": "rehan", "explanation": "The private pickup was booked under Rehan's name."}
+      ],
+      "timeline_events": [
+        {"id": "board_meeting", "text": "9:00 PM - Dr. Amina leaves for the conservation meeting"},
+        {"id": "glasshouse_closes", "text": "9:45 PM - The glasshouse closes to visitors"},
+        {"id": "sensor_entry", "text": "10:18 PM - Rehan's code opens the greenhouse door"},
+        {"id": "orchid_removed", "text": "10:30 PM - The rare orchid is removed from its pot"},
+        {"id": "courier_booked", "text": "11:05 PM - A private courier pickup is booked"}
+      ],
+      "timeline_correct": ["board_meeting", "glasshouse_closes", "sensor_entry", "orchid_removed", "courier_booked"]
+    },
+    {
+      "id": "last_transmission",
+      "level": 6,
+      "title": "The Last Transmission",
+      "difficulty": "Expert",
+      "description": "The original recording of a live radio broadcast has disappeared from the station archive. Rebuild the night's sequence and expose the cover-up.",
+      "art_style": "vector",
+      "scene": "radio_station",
+      "location_name": "Community Radio Station",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "recording",
+      "solution_suspect": "rafi",
+      "accusation_prompt": "Who removed the original broadcast recording?",
+      "motive": "Rafi removed the master recording to hide that he had secretly edited a sponsor message before the broadcast.",
+      "solution_summary": "The archive log and cabinet key show Rafi accessed the master tape. A waveform fragment reveals the edit, and the maintenance docket shows he scheduled time alone with the recorder before the tape vanished.",
+      "hotspots": [
+        {"clue_id": "empty_reel", "name": "Archive shelf", "rect": [235, 350, 110, 82]},
+        {"clue_id": "console_log", "name": "Audio console", "rect": [1000, 365, 110, 82]},
+        {"clue_id": "waveform_print", "name": "Edit desk", "rect": [535, 405, 110, 82]},
+        {"clue_id": "cabinet_key", "name": "Key hook", "rect": [785, 245, 110, 82]},
+        {"clue_id": "maintenance_docket", "name": "Shift board", "rect": [160, 170, 110, 82]},
+        {"clue_id": "sponsor_note", "name": "Producer booth", "rect": [1050, 170, 110, 82]}
+      ],
+      "clues": [
+        {"id": "empty_reel", "name": "Empty Archive Slot", "image": "", "icon": "audio", "description": "The master reel for the 8 PM broadcast is missing, but its storage sleeve is still in the archive.", "analysis": "Someone familiar with the archive removed the tape without disturbing neighbouring recordings.", "location": "Station archive", "type": "Physical evidence", "related_suspects": ["rafi"], "importance": "Critical", "explanation": "The archive sleeve's sign-out card was completed in Rafi's handwriting."},
+        {"id": "console_log", "name": "Console Access Log", "image": "", "icon": "document", "description": "The audio console records Rafi's operator account replaying the master track at 8:42 PM.", "analysis": "The replay happened after the broadcast and after Rafi said he had left the studio.", "location": "Audio console", "type": "Digital record", "related_suspects": ["rafi"], "importance": "Critical", "explanation": "The replay log places Rafi at the console when the tape was handled."},
+        {"id": "waveform_print", "name": "Edited Waveform Print", "image": "", "icon": "chart", "description": "A waveform print shows a short sponsor message was cut and replaced immediately before transmission.", "analysis": "The edit used the station's archive deck and matches the timing of Rafi's console session.", "location": "Edit desk", "type": "Digital evidence", "related_suspects": ["rafi"], "importance": "High", "explanation": "The waveform connects Rafi's session to the hidden edit."},
+        {"id": "cabinet_key", "name": "Archive Cabinet Key", "image": "", "icon": "key", "description": "The archive key is missing from its hook; a fresh key-shaped mark is found beside Rafi's mixing desk.", "analysis": "Only the producer and sound engineer were authorized to take the key.", "location": "Studio key hook", "type": "Access evidence", "related_suspects": ["rafi"], "importance": "High", "explanation": "The key was found at Rafi's desk after the reel disappeared."},
+        {"id": "maintenance_docket", "name": "Maintenance Docket", "image": "", "icon": "document", "description": "Rafi booked a private recorder maintenance session for 8:30 PM, although no fault was reported.", "analysis": "The booking gave him a reason to work alone with the archive deck during the broadcast.", "location": "Shift board", "type": "Written record", "related_suspects": ["rafi"], "importance": "Critical", "explanation": "The docket shows Rafi planned unsupervised access to the recorder."},
+        {"id": "sponsor_note", "name": "Sponsor Message Note", "image": "", "icon": "receipt", "description": "A note says the sponsor's live wording was not approved and must not be aired unchanged.", "analysis": "The note was initialled by Rafi and provides a reason to alter and remove the master recording.", "location": "Producer booth", "type": "Document", "related_suspects": ["rafi"], "importance": "Critical", "explanation": "Rafi's initials link him to the message that was secretly edited."}
+      ],
+      "suspects": [
+        {"id": "amara", "name": "Amara Khan", "occupation": "Radio Host", "profile": "The presenter of the 8 PM community programme who read the sponsor message on air.", "motive": "She wanted the show to succeed but did not have archive access.", "alibi": "She was in the live booth with the studio door open.", "statement": "I read the approved script and left the master reel in the archive.", "image": ""},
+        {"id": "yusuf", "name": "Yusuf Ali", "occupation": "Programme Producer", "profile": "The producer who approved the running order and sponsor copy for the broadcast.", "motive": "He was responsible for the sponsor relationship but says he did not edit the audio.", "alibi": "He was on a call with the station manager during the broadcast.", "statement": "I did not use the archive deck that evening.", "image": ""},
+        {"id": "rafi", "name": "Rafi Noor", "occupation": "Sound Engineer", "profile": "The sound engineer with direct access to the mixing console and recording archive.", "motive": "He edited an unapproved sponsor message and feared the original recording would expose it.", "alibi": "He claims his maintenance session ended before the show.", "statement": "I left before the broadcast and did not replay or remove the master.", "image": ""}
+      ],
+      "questions": [
+        {"id": "recording", "text": "Who handled the original recording?", "responses": {"amara": "I left the master reel in the archive.", "yusuf": "I did not use the archive deck.", "rafi": "I did not replay or remove the master."}},
+        {"id": "console", "text": "Who was at the audio console after the show?", "responses": {"amara": "I was speaking with listeners in the lobby.", "yusuf": "I was on a call with the station manager.", "rafi": "My maintenance session ended before the show."}},
+        {"id": "edit", "text": "Was the sponsor message changed?", "responses": {"amara": "I read the script that was handed to me.", "yusuf": "I approved the script but made no audio edits.", "rafi": "I did not edit the broadcast recording."}},
+        {"id": "archive", "text": "Did you take the archive key?", "responses": {"amara": "I do not have permission to enter the archive.", "yusuf": "I did not borrow the key that night.", "rafi": "I returned every key before leaving."}}
+      ],
+      "contradictions": [
+        {"id": "rafi_console_denial", "suspect_id": "rafi", "clue_id": "console_log", "statement_id": "console", "explanation": "The console log records Rafi replaying the track after he says his session ended."},
+        {"id": "rafi_edit_denial", "suspect_id": "rafi", "clue_id": "waveform_print", "statement_id": "edit", "explanation": "The waveform shows an edit made during Rafi's private console session."},
+        {"id": "rafi_key_denial", "suspect_id": "rafi", "clue_id": "cabinet_key", "statement_id": "archive", "explanation": "The missing archive key was found beside Rafi's mixing desk."},
+        {"id": "rafi_docket_denial", "suspect_id": "rafi", "clue_id": "maintenance_docket", "statement_id": "console", "explanation": "Rafi's docket reserved private recorder time during the period he claims to have left."}
+      ],
+      "correct_connections": [
+        {"a": "empty_reel", "b": "rafi", "explanation": "The archive sign-out card was completed in Rafi's handwriting."},
+        {"a": "console_log", "b": "rafi", "explanation": "Rafi's operator account replayed the master recording."},
+        {"a": "waveform_print", "b": "rafi", "explanation": "The hidden audio edit matches Rafi's console session."},
+        {"a": "cabinet_key", "b": "rafi", "explanation": "The archive key was found beside Rafi's mixing desk."},
+        {"a": "maintenance_docket", "b": "rafi", "explanation": "Rafi scheduled unsupervised access to the recorder."},
+        {"a": "sponsor_note", "b": "rafi", "explanation": "Rafi's initials connect him to the message that was secretly edited."}
+      ],
+      "timeline_events": [
+        {"id": "maintenance_booked", "text": "7:45 PM - Rafi books a private recorder maintenance session"},
+        {"id": "show_begins", "text": "8:00 PM - The live community broadcast begins"},
+        {"id": "message_edited", "text": "8:18 PM - The sponsor message is edited before transmission"},
+        {"id": "master_replayed", "text": "8:42 PM - Rafi's console account replays the master track"},
+        {"id": "reel_missing", "text": "9:05 PM - The master reel is found missing from the archive"}
+      ],
+      "timeline_correct": ["maintenance_booked", "show_begins", "message_edited", "master_replayed", "reel_missing"]
+    },
+    {
+      "id": "clocktower_chime",
+      "level": 7,
+      "title": "The Clocktower Chime",
+      "difficulty": "Expert",
+      "description": "The rare bronze chime from the old campus clocktower has disappeared overnight. The clock stopped at the exact moment it was taken.",
+      "art_style": "vector",
+      "scene": "clocktower",
+      "location_name": "Old Campus Clocktower",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "clock",
+      "solution_suspect": "tomas",
+      "accusation_prompt": "Who removed the bronze clocktower chime?",
+      "motive": "Tomas planned to sell the historic chime to a collector to pay off a private loan.",
+      "solution_summary": "Tomas signed out the tower key, stopped the clock during his maintenance visit, and left tool marks that match his repair kit. A transport receipt connects him to the collector.",
+      "hotspots": [
+        {"clue_id": "stopped_clock", "name": "Clock face", "rect": [580, 112, 110, 82]},
+        {"clue_id": "tower_key", "name": "Key cabinet", "rect": [180, 335, 110, 82]},
+        {"clue_id": "tool_marks", "name": "Chime bracket", "rect": [930, 330, 110, 82]},
+        {"clue_id": "bell_dust", "name": "Repair bench", "rect": [520, 405, 110, 82]},
+        {"clue_id": "repair_card", "name": "Work register", "rect": [170, 170, 110, 82]},
+        {"clue_id": "van_receipt", "name": "Loading bay", "rect": [1040, 170, 110, 82]}
+      ],
+      "clues": [
+        {"id": "stopped_clock", "name": "Stopped Clock Record", "image": "", "icon": "clock", "description": "The clock stopped at 10:14 PM, although its mechanism was serviced earlier that afternoon.", "analysis": "The clock was deliberately halted shortly before the chime was removed.", "location": "Clock face", "type": "Mechanical evidence", "related_suspects": ["tomas"], "importance": "High", "explanation": "Tomas's work docket places him at the clock mechanism at 10:14 PM."},
+        {"id": "tower_key", "name": "Tower Key Checkout", "image": "", "icon": "key", "description": "The only spare tower key was signed out by Tomas and never returned to the cabinet.", "analysis": "The key opens the narrow service door beside the chime mechanism.", "location": "Key cabinet", "type": "Access record", "related_suspects": ["tomas"], "importance": "Critical", "explanation": "Tomas had the missing key needed to reach the chime."},
+        {"id": "tool_marks", "name": "Bracket Tool Marks", "image": "", "icon": "gear", "description": "Fresh marks on the chime bracket match the narrow wrench in Tomas's repair kit.", "analysis": "The chime was unbolted carefully instead of being broken free.", "location": "Chime bracket", "type": "Physical evidence", "related_suspects": ["tomas"], "importance": "Critical", "explanation": "The bracket marks link Tomas's wrench to the removal."},
+        {"id": "bell_dust", "name": "Bronze Dust on Apron", "image": "", "icon": "sample", "description": "Fine bronze dust is caught in Tomas's work apron and matches residue inside the empty bracket.", "analysis": "The dust could only have come from handling the chime or its fittings.", "location": "Repair bench", "type": "Trace evidence", "related_suspects": ["tomas"], "importance": "High", "explanation": "Matching bronze dust connects Tomas to the chime."},
+        {"id": "repair_card", "name": "Altered Repair Card", "image": "", "icon": "document", "description": "The work register lists an extra late-night clock inspection in Tomas's handwriting.", "analysis": "No supervisor approved the additional visit, despite Tomas claiming he finished at dusk.", "location": "Work register", "type": "Written record", "related_suspects": ["tomas"], "importance": "Critical", "explanation": "The altered card gave Tomas a reason to return to the tower."},
+        {"id": "van_receipt", "name": "Collector Van Receipt", "image": "", "icon": "receipt", "description": "A loading receipt records a padded parcel leaving the campus under Tomas's initials after 10 PM.", "analysis": "The parcel dimensions match the missing chime and it was addressed to a private collector.", "location": "Loading bay", "type": "Document", "related_suspects": ["tomas"], "importance": "Critical", "explanation": "The receipt links Tomas to the chime's removal from campus."}
+      ],
+      "suspects": [
+        {"id": "elena", "name": "Elena Park", "occupation": "Campus Archivist", "profile": "The archivist who catalogued the clocktower chime and its history.", "motive": "She wants the chime preserved as part of the campus collection.", "alibi": "She left the archive before the evening maintenance shift.", "statement": "I logged the chime in place before I went home.", "image": ""},
+        {"id": "tomas", "name": "Tomas Reed", "occupation": "Clock Repairer", "profile": "The clock repairer with tools and service access to the tower mechanism.", "motive": "He owes money and has recently contacted collectors about antique bronze.", "alibi": "He says his work ended at dusk and he did not return.", "statement": "I finished my work before dark and returned the tower key.", "image": ""},
+        {"id": "joel", "name": "Joel Grant", "occupation": "Tour Guide", "profile": "A guide who leads visitors through the historic campus buildings.", "motive": "He enjoys the tower's history but has no known connection to collectors.", "alibi": "His final tour ended before the maintenance visit.", "statement": "I did not go into the tower after my tour.", "image": ""}
+      ],
+      "questions": [
+        {"id": "clock", "text": "When did the clock stop?", "responses": {"elena": "It was working during my afternoon inventory.", "tomas": "It stopped after I had already left.", "joel": "The clock was still running during my last tour."}},
+        {"id": "key", "text": "Who used the tower key?", "responses": {"elena": "I never checked out the service key.", "tomas": "I returned the key before leaving.", "joel": "I used only the public stairway during tours."}},
+        {"id": "tools", "text": "Who handled the chime bracket?", "responses": {"elena": "I did not touch the mechanism.", "tomas": "I did not remove or loosen the chime.", "joel": "I am not trained to work on the clock."}},
+        {"id": "parcel", "text": "Was anything taken from the loading bay?", "responses": {"elena": "No museum parcel was authorized.", "tomas": "I did not send a parcel from campus.", "joel": "My tour group left without carrying anything."}}
+      ],
+      "contradictions": [
+        {"id": "tomas_clock_denial", "suspect_id": "tomas", "clue_id": "stopped_clock", "statement_id": "clock", "explanation": "Tomas's work docket places him at the mechanism when the clock stopped."},
+        {"id": "tomas_key_denial", "suspect_id": "tomas", "clue_id": "tower_key", "statement_id": "key", "explanation": "The key checkout was never returned, contradicting Tomas's statement."},
+        {"id": "tomas_tool_denial", "suspect_id": "tomas", "clue_id": "tool_marks", "statement_id": "tools", "explanation": "The bracket marks match Tomas's wrench despite his denial."},
+        {"id": "tomas_parcel_denial", "suspect_id": "tomas", "clue_id": "van_receipt", "statement_id": "parcel", "explanation": "The loading receipt uses Tomas's initials for a late-night parcel."}
+      ],
+      "correct_connections": [
+        {"a": "stopped_clock", "b": "tomas", "explanation": "Tomas was scheduled at the mechanism when the clock stopped."},
+        {"a": "tower_key", "b": "tomas", "explanation": "Tomas signed out the unreturned tower key."},
+        {"a": "tool_marks", "b": "tomas", "explanation": "The chime bracket marks match Tomas's repair wrench."},
+        {"a": "bell_dust", "b": "tomas", "explanation": "Bronze dust from the chime was found on Tomas's apron."},
+        {"a": "repair_card", "b": "tomas", "explanation": "Tomas added an unauthorized night visit to the work register."},
+        {"a": "van_receipt", "b": "tomas", "explanation": "The collector parcel left under Tomas's initials."}
+      ],
+      "timeline_events": [
+        {"id": "inventory", "text": "6:30 PM - Elena confirms the chime is in place"},
+        {"id": "tour_ends", "text": "7:10 PM - Joel finishes the last campus tour"},
+        {"id": "key_checkout", "text": "9:50 PM - Tomas checks out the tower key"},
+        {"id": "clock_stops", "text": "10:14 PM - The clock mechanism stops"},
+        {"id": "parcel_leaves", "text": "10:42 PM - A padded parcel leaves the loading bay"}
+      ],
+      "timeline_correct": ["inventory", "tour_ends", "key_checkout", "clock_stops", "parcel_leaves"]
+    },
+    {
+      "id": "moonstone_gallery",
+      "level": 8,
+      "title": "The Moonstone Gallery",
+      "difficulty": "Expert",
+      "description": "A rare moonstone vanishes from a museum display during a busy evening opening. The alarm never sounded.",
+      "art_style": "vector",
+      "scene": "museum_gallery",
+      "location_name": "Moonstone Gallery",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "display",
+      "solution_suspect": "nessa",
+      "accusation_prompt": "Who took the moonstone from the gallery?",
+      "motive": "Nessa planned to sell the moonstone to a private buyer after secretly making a replica for the collection.",
+      "solution_summary": "Nessa's registrar code paused the display sensor, and a replica mold and moonstone dust link her to the case. The freight record identifies the hidden shipment.",
+      "hotspots": [
+        {"clue_id": "sensor_pause", "name": "Display sensor", "rect": [240, 350, 110, 82]},
+        {"clue_id": "inventory_card", "name": "Registrar desk", "rect": [1000, 360, 110, 82]},
+        {"clue_id": "replica_mold", "name": "Workshop table", "rect": [530, 405, 110, 82]},
+        {"clue_id": "stone_dust", "name": "Display plinth", "rect": [790, 240, 110, 82]},
+        {"clue_id": "freight_record", "name": "Loading lift", "rect": [170, 175, 110, 82]},
+        {"clue_id": "buyer_letter", "name": "Curator office", "rect": [1050, 175, 110, 82]}
+      ],
+      "clues": [
+        {"id": "sensor_pause", "name": "Paused Display Sensor", "image": "", "icon": "camera", "description": "The case sensor was paused for six minutes using a registrar access code during the public opening.", "analysis": "The pause was too brief to trigger a security alert but long enough to remove the stone.", "location": "Display plinth", "type": "Digital evidence", "related_suspects": ["nessa"], "importance": "Critical", "explanation": "The sensor log identifies Nessa's registrar code as the one that paused the alarm."},
+        {"id": "inventory_card", "name": "Rewritten Inventory Card", "image": "", "icon": "document", "description": "The moonstone was marked as transferred to storage, but no curator approved that move.", "analysis": "The handwriting and date correction match Nessa's daily registrar entries.", "location": "Registrar desk", "type": "Written record", "related_suspects": ["nessa"], "importance": "High", "explanation": "Nessa changed the inventory to disguise the missing stone."},
+        {"id": "replica_mold", "name": "Moonstone Replica Mold", "image": "", "icon": "sample", "description": "A fresh impression mold of the moonstone is hidden beneath a workbench.", "analysis": "The mold could be used to make a convincing replacement for the display.", "location": "Workshop table", "type": "Physical evidence", "related_suspects": ["nessa"], "importance": "Critical", "explanation": "The mold shows Nessa prepared a substitute for the original stone."},
+        {"id": "stone_dust", "name": "Moonstone Dust", "image": "", "icon": "sample", "description": "Pale mineral dust is found on Nessa's gloves and inside the empty display case.", "analysis": "The residue matches the stone's surface and the gloves were stored in the registrar desk.", "location": "Display plinth", "type": "Trace evidence", "related_suspects": ["nessa"], "importance": "High", "explanation": "The matching dust connects Nessa's gloves with the display."},
+        {"id": "freight_record", "name": "Unlisted Freight Record", "image": "", "icon": "receipt", "description": "A small padded package left through the loading lift under the registrar office's account.", "analysis": "The dispatch was not in the museum's approved shipment book.", "location": "Loading lift", "type": "Access record", "related_suspects": ["nessa"], "importance": "Critical", "explanation": "The unlisted shipment links Nessa's office to the moonstone's removal."},
+        {"id": "buyer_letter", "name": "Private Buyer Letter", "image": "", "icon": "document", "description": "A letter offers Nessa payment for a genuine moonstone and asks her to send it after the opening.", "analysis": "The letter was hidden in the registrar's outgoing mail tray.", "location": "Curator office", "type": "Document", "related_suspects": ["nessa"], "importance": "Critical", "explanation": "The letter gives Nessa a buyer and a reason to take the original."}
+      ],
+      "suspects": [
+        {"id": "karim", "name": "Karim Das", "occupation": "Gallery Curator", "profile": "The curator who organized the evening opening and approved all exhibit changes.", "motive": "He wants the collection to remain complete and publicly accessible.", "alibi": "He was greeting guests in the main hall during the sensor pause.", "statement": "I did not authorize a transfer of the moonstone.", "image": ""},
+        {"id": "nessa", "name": "Nessa Cole", "occupation": "Collection Registrar", "profile": "The registrar responsible for inventory records, display sensors, and shipment paperwork.", "motive": "A private buyer offered her a large payment for the original stone.", "alibi": "She says she was reviewing paperwork in her office.", "statement": "I never paused the sensor or moved the stone.", "image": ""},
+        {"id": "leo", "name": "Leo Finch", "occupation": "Museum Guard", "profile": "A gallery guard who monitored the public rooms during the opening.", "motive": "He has no known connection to the stone or private collectors.", "alibi": "He remained at the gallery entrance while visitors came and went.", "statement": "I followed the posted patrol route all evening.", "image": ""}
+      ],
+      "questions": [
+        {"id": "display", "text": "Who accessed the display case?", "responses": {"karim": "I was welcoming guests in the hall.", "nessa": "I did not pause the display sensor.", "leo": "I did not leave my gallery patrol."}},
+        {"id": "records", "text": "Was the moonstone transferred to storage?", "responses": {"karim": "No transfer was approved by me.", "nessa": "The inventory entry was already there when I checked.", "leo": "I did not handle collection records."}},
+        {"id": "replica", "text": "Was a replacement made for the display?", "responses": {"karim": "The museum did not request a replica.", "nessa": "I did not make a mold of the stone.", "leo": "I know nothing about the workshop."}},
+        {"id": "shipment", "text": "Who sent a package through the loading lift?", "responses": {"karim": "No shipment was approved during the opening.", "nessa": "I did not send a package from my office.", "leo": "I stayed on the public floor."}}
+      ],
+      "contradictions": [
+        {"id": "nessa_sensor_denial", "suspect_id": "nessa", "clue_id": "sensor_pause", "statement_id": "display", "explanation": "The sensor history shows Nessa's registrar code paused the display."},
+        {"id": "nessa_record_denial", "suspect_id": "nessa", "clue_id": "inventory_card", "statement_id": "records", "explanation": "The altered entry is in Nessa's handwriting and has no curator approval."},
+        {"id": "nessa_replica_denial", "suspect_id": "nessa", "clue_id": "replica_mold", "statement_id": "replica", "explanation": "A fresh mold of the moonstone contradicts Nessa's denial."},
+        {"id": "nessa_shipment_denial", "suspect_id": "nessa", "clue_id": "freight_record", "statement_id": "shipment", "explanation": "The shipment used the registrar office account."}
+      ],
+      "correct_connections": [
+        {"a": "sensor_pause", "b": "nessa", "explanation": "Nessa's code disabled the display sensor during the opening."},
+        {"a": "inventory_card", "b": "nessa", "explanation": "Nessa altered the moonstone's inventory record."},
+        {"a": "replica_mold", "b": "nessa", "explanation": "The mold shows Nessa prepared a replacement stone."},
+        {"a": "stone_dust", "b": "nessa", "explanation": "Moonstone residue was found on Nessa's gloves."},
+        {"a": "freight_record", "b": "nessa", "explanation": "The hidden shipment left under the registrar office account."},
+        {"a": "buyer_letter", "b": "nessa", "explanation": "The buyer's offer was addressed to Nessa."}
+      ],
+      "timeline_events": [
+        {"id": "opening", "text": "6:00 PM - The museum's evening opening begins"},
+        {"id": "buyer_note", "text": "6:20 PM - A private buyer's letter reaches the registrar office"},
+        {"id": "sensor_paused", "text": "7:05 PM - The display sensor is paused for six minutes"},
+        {"id": "inventory_changed", "text": "7:12 PM - The moonstone is marked as transferred"},
+        {"id": "package_dispatched", "text": "7:40 PM - An unlisted package leaves through the loading lift"}
+      ],
+      "timeline_correct": ["opening", "buyer_note", "sensor_paused", "inventory_changed", "package_dispatched"]
+    },
+    {
+      "id": "harbor_lens",
+      "level": 9,
+      "title": "The Harbor Lens",
+      "difficulty": "Expert",
+      "description": "A historic lighthouse lens has vanished from the harbor archive. Freight records point to an unauthorized shipment.",
+      "art_style": "vector",
+      "scene": "harbor_dawn",
+      "location_name": "North Harbor",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "lens",
+      "solution_suspect": "mina",
+      "accusation_prompt": "Who shipped the historic lighthouse lens?",
+      "motive": "Mina arranged to sell the retired lens to a collector to cover a personal loan.",
+      "solution_summary": "Mina's dock code opened the archive, her dispatch record hides the parcel, and matching packing fibers link her to the lens. A buyer's message confirms the sale.",
+      "hotspots": [
+        {"clue_id": "archive_log", "name": "Archive entrance", "rect": [220, 350, 110, 82]},
+        {"clue_id": "dock_manifest", "name": "Dispatch office", "rect": [1000, 360, 110, 82]},
+        {"clue_id": "packing_fiber", "name": "Crate station", "rect": [535, 405, 110, 82]},
+        {"clue_id": "duplicate_key", "name": "Signal room", "rect": [780, 235, 110, 82]},
+        {"clue_id": "tide_chart", "name": "Harbor desk", "rect": [175, 175, 110, 82]},
+        {"clue_id": "buyer_message", "name": "Radio desk", "rect": [1050, 175, 110, 82]}
+      ],
+      "clues": [
+        {"id": "archive_log", "name": "Archive Door Log", "image": "", "icon": "document", "description": "The harbor archive was opened at 11:06 PM using dispatcher Mina's dock access code.", "analysis": "No archive visit was scheduled and the retired lens was stored inside.", "location": "Archive entrance", "type": "Digital record", "related_suspects": ["mina"], "importance": "Critical", "explanation": "Mina's code opened the archive shortly before the lens disappeared."},
+        {"id": "dock_manifest", "name": "Altered Dock Manifest", "image": "", "icon": "document", "description": "A heavy crate was recorded as empty equipment, but its weight matches the packed lens.", "analysis": "The manifest was changed after the harbor supervisor signed the original.", "location": "Dispatch office", "type": "Written record", "related_suspects": ["mina"], "importance": "High", "explanation": "The altered freight entry was approved using Mina's dispatcher initials."},
+        {"id": "packing_fiber", "name": "Blue Packing Fiber", "image": "", "icon": "sample", "description": "Blue felt fibers inside the empty archive case match the lining used in Mina's cargo crates.", "analysis": "The lens was protected for transport in a crate from the dispatch store.", "location": "Crate station", "type": "Trace evidence", "related_suspects": ["mina"], "importance": "High", "explanation": "The fibers link Mina's packing materials to the missing lens."},
+        {"id": "duplicate_key", "name": "Unregistered Archive Key", "image": "", "icon": "key", "description": "A duplicate archive key was hidden in the harbor signal room, where Mina keeps her shift materials.", "analysis": "The duplicate was cut recently and does not appear in the official key register.", "location": "Signal room", "type": "Access evidence", "related_suspects": ["mina"], "importance": "Critical", "explanation": "The unregistered key gave Mina access without signing into the archive."},
+        {"id": "tide_chart", "name": "Marked Tide Chart", "image": "", "icon": "chart", "description": "A tide chart has a late-night departure window circled beside a small service boat route.", "analysis": "The marked window matches the time the unlisted crate left the dock.", "location": "Harbor desk", "type": "Planning evidence", "related_suspects": ["mina"], "importance": "High", "explanation": "The chart shows Mina planned a discreet departure for the shipment."},
+        {"id": "buyer_message", "name": "Collector Radio Message", "image": "", "icon": "audio", "description": "A recorded message asks Mina to deliver the old lighthouse lens before sunrise and confirms a payment.", "analysis": "The message identifies a buyer and connects the shipment to Mina.", "location": "Radio desk", "type": "Audio evidence", "related_suspects": ["mina"], "importance": "Critical", "explanation": "The buyer's message confirms Mina arranged to sell the lens."}
+      ],
+      "suspects": [
+        {"id": "sami", "name": "Sami Haddad", "occupation": "Harbor Keeper", "profile": "The keeper responsible for the retired lighthouse and its preservation archive.", "motive": "He wants the historic lens displayed locally for the harbor's centennial.", "alibi": "He was checking the north beacon with a maintenance crew.", "statement": "I locked the archive after the afternoon inspection.", "image": ""},
+        {"id": "mina", "name": "Mina Riaz", "occupation": "Dock Dispatcher", "profile": "The dispatcher who assigns freight slots and manages dock access codes.", "motive": "She owes money and had access to a private collector through her shipping work.", "alibi": "She says she left the harbor before the late tide.", "statement": "I did not enter the archive or ship its lens.", "image": ""},
+        {"id": "noah", "name": "Noah Bell", "occupation": "Marine Mechanic", "profile": "A mechanic who serviced boats at the harbor and occasionally helped move heavy equipment.", "motive": "He had no known interest in the historic collection.", "alibi": "He was repairing a motor in the open workshop.", "statement": "I stayed in the workshop and never entered the archive.", "image": ""}
+      ],
+      "questions": [
+        {"id": "lens", "text": "When did you last see the old lens?", "responses": {"sami": "It was in the archive after the afternoon inspection.", "mina": "I did not go near the lens that night.", "noah": "I never handled items from the archive."}},
+        {"id": "archive", "text": "Who opened the archive after hours?", "responses": {"sami": "I locked it before my beacon check.", "mina": "My access code was not used after my shift.", "noah": "I do not have an archive access code."}},
+        {"id": "freight", "text": "Was a heavy crate shipped late at night?", "responses": {"sami": "No shipment was approved for the lens.", "mina": "I did not dispatch any late crate.", "noah": "I did not help move a crate to a boat."}},
+        {"id": "buyer", "text": "Do you know the collector who requested the lens?", "responses": {"sami": "The harbor has no sale agreement for the lens.", "mina": "I have never spoken to a collector about it.", "noah": "I do not know any private buyers."}}
+      ],
+      "contradictions": [
+        {"id": "mina_archive_denial", "suspect_id": "mina", "clue_id": "archive_log", "statement_id": "archive", "explanation": "The archive log records Mina's code opening the door after hours."},
+        {"id": "mina_manifest_denial", "suspect_id": "mina", "clue_id": "dock_manifest", "statement_id": "freight", "explanation": "Mina's initials approved a crate whose weight matches the lens."},
+        {"id": "mina_key_denial", "suspect_id": "mina", "clue_id": "duplicate_key", "statement_id": "archive", "explanation": "An unregistered archive key was hidden among Mina's shift materials."},
+        {"id": "mina_buyer_denial", "suspect_id": "mina", "clue_id": "buyer_message", "statement_id": "buyer", "explanation": "The recorded collector message is addressed directly to Mina."}
+      ],
+      "correct_connections": [
+        {"a": "archive_log", "b": "mina", "explanation": "Mina's access code opened the archive after hours."},
+        {"a": "dock_manifest", "b": "mina", "explanation": "Mina altered the crate record to hide the lens shipment."},
+        {"a": "packing_fiber", "b": "mina", "explanation": "The packing fibers match Mina's dispatch crates."},
+        {"a": "duplicate_key", "b": "mina", "explanation": "The unregistered archive key was hidden with Mina's work materials."},
+        {"a": "tide_chart", "b": "mina", "explanation": "The circled tide window matches Mina's late shipment."},
+        {"a": "buyer_message", "b": "mina", "explanation": "The collector's message confirms Mina planned the sale."}
+      ],
+      "timeline_events": [
+        {"id": "inspection", "text": "8:15 PM - Sami confirms the lens is in the archive"},
+        {"id": "key_hidden", "text": "10:30 PM - An unregistered key is placed in the signal room"},
+        {"id": "archive_opened", "text": "11:06 PM - Mina's code opens the harbor archive"},
+        {"id": "manifest_changed", "text": "11:22 PM - The heavy crate is listed as empty equipment"},
+        {"id": "crate_departed", "text": "11:48 PM - The crate leaves during the marked tide window"}
+      ],
+      "timeline_correct": ["inspection", "key_hidden", "archive_opened", "manifest_changed", "crate_departed"]
+    },
+    {
+      "id": "velvet_mask",
+      "level": 10,
+      "title": "The Velvet Mask",
+      "difficulty": "Expert",
+      "description": "A silver mask disappears from the theatre prop room after the final rehearsal. Everyone had a reason to be backstage.",
+      "art_style": "vector",
+      "scene": "theatre_stage",
+      "location_name": "Grand Theatre",
+      "investigation_mode": "click_collect",
+      "initial_question_id": "mask",
+      "solution_suspect": "omar",
+      "accusation_prompt": "Who took the silver theatre mask?",
+      "motive": "Omar planned to sell the valuable mask to a collector and hide the sale inside the theatre's routine prop shipment.",
+      "solution_summary": "Omar's stage access and change log place him alone in the prop room. Silver dust on his gloves, a hidden shipping label, and the collector's note connect him to the mask.",
+      "hotspots": [
+        {"clue_id": "prop_checkout", "name": "Prop-room desk", "rect": [230, 350, 110, 82]},
+        {"clue_id": "stage_log", "name": "Cue console", "rect": [1000, 360, 110, 82]},
+        {"clue_id": "silver_dust", "name": "Costume table", "rect": [535, 405, 110, 82]},
+        {"clue_id": "hidden_label", "name": "Packing case", "rect": [785, 235, 110, 82]},
+        {"clue_id": "key_hook", "name": "Backstage keys", "rect": [175, 175, 110, 82]},
+        {"clue_id": "collector_note", "name": "Prompt desk", "rect": [1050, 175, 110, 82]}
+      ],
+      "clues": [
+        {"id": "prop_checkout", "name": "Unsigned Prop Checkout", "image": "", "icon": "document", "description": "The mask's checkout line is blank, but the prop-room book shows the case was opened after rehearsal.", "analysis": "The room was accessed without following the normal sign-out procedure.", "location": "Prop-room desk", "type": "Written record", "related_suspects": ["omar"], "importance": "High", "explanation": "The unlogged opening happened during Omar's stage-management shift."},
+        {"id": "stage_log", "name": "Late Stage Change Log", "image": "", "icon": "document", "description": "Omar added a private stage reset after the final rehearsal and reserved the prop-room corridor.", "analysis": "The reset was not requested by the director or listed in the public schedule.", "location": "Cue console", "type": "Digital record", "related_suspects": ["omar"], "importance": "Critical", "explanation": "The extra cue gave Omar an unsupervised route to the prop room."},
+        {"id": "silver_dust", "name": "Silver Dust on Gloves", "image": "", "icon": "sample", "description": "Silver polish residue is found on Omar's black stage gloves and on the empty mask stand.", "analysis": "The residue is used only on the silver mask and its display stand.", "location": "Costume table", "type": "Trace evidence", "related_suspects": ["omar"], "importance": "Critical", "explanation": "The matching polish links Omar's gloves to the missing mask."},
+        {"id": "hidden_label", "name": "Hidden Shipping Label", "image": "", "icon": "receipt", "description": "A label for a private collector is concealed beneath a routine costume shipment label.", "analysis": "The two labels share the same packing code entered by the stage manager.", "location": "Packing case", "type": "Document", "related_suspects": ["omar"], "importance": "Critical", "explanation": "The hidden label shows the mask was packed for a private buyer."},
+        {"id": "key_hook", "name": "Backstage Key Hook", "image": "", "icon": "key", "description": "The prop-room key was missing during the reset and returned to the hook before the theatre opened.", "analysis": "The key sign-out initials are Omar's, although he says he never took it.", "location": "Backstage keys", "type": "Access record", "related_suspects": ["omar"], "importance": "High", "explanation": "Omar signed out the prop-room key during his unscheduled reset."},
+        {"id": "collector_note", "name": "Collector's Note", "image": "", "icon": "document", "description": "A note on the prompt desk asks Omar to send the silver mask after the rehearsal and confirms a price.", "analysis": "The note is addressed to Omar and refers to the mask by its catalogue number.", "location": "Prompt desk", "type": "Document", "related_suspects": ["omar"], "importance": "Critical", "explanation": "The note establishes Omar's buyer and motive."}
+      ],
+      "suspects": [
+        {"id": "lucia", "name": "Lucia Vale", "occupation": "Lead Actor", "profile": "The lead actor who wore the silver mask during the final scene of the production.", "motive": "She is attached to the role but has no known interest in selling the mask.", "alibi": "She was signing programmes in the lobby after the rehearsal.", "statement": "I returned the mask to the prop stand before I left.", "image": ""},
+        {"id": "omar", "name": "Omar Hayes", "occupation": "Stage Manager", "profile": "The stage manager with control of rehearsal cues, backstage keys, and prop-room schedules.", "motive": "A private collector offered him money for the theatre's silver mask.", "alibi": "He says he finished the reset and left without entering the prop room.", "statement": "I did not take the key or handle the mask after rehearsal.", "image": ""},
+        {"id": "inez", "name": "Inez Park", "occupation": "Costume Designer", "profile": "The costume designer who maintained the mask and prepared the next performance's wardrobe.", "motive": "She wanted to keep the mask in the production but did not arrange any sale.", "alibi": "She was packing costumes with two assistants in the wardrobe room.", "statement": "I never packed the mask into a costume shipment.", "image": ""}
+      ],
+      "questions": [
+        {"id": "mask", "text": "Who last handled the silver mask?", "responses": {"lucia": "I returned it to the prop stand after the final scene.", "omar": "I did not handle the mask after rehearsal.", "inez": "I polished it before the show and left it on its stand."}},
+        {"id": "key", "text": "Who used the prop-room key?", "responses": {"lucia": "I do not have access to backstage keys.", "omar": "I never checked out the prop-room key.", "inez": "I used the wardrobe key, not the prop-room key."}},
+        {"id": "shipment", "text": "Was the mask included in a shipment?", "responses": {"lucia": "I did not pack anything after the rehearsal.", "omar": "No private parcel was prepared backstage.", "inez": "I packed only the approved costume boxes."}},
+        {"id": "buyer", "text": "Did a collector contact the theatre?", "responses": {"lucia": "I have not spoken to a collector.", "omar": "No collector asked me for the mask.", "inez": "I received no request to sell the costume or mask."}}
+      ],
+      "contradictions": [
+        {"id": "omar_mask_denial", "suspect_id": "omar", "clue_id": "silver_dust", "statement_id": "mask", "explanation": "Silver polish on Omar's gloves contradicts his claim that he did not handle the mask."},
+        {"id": "omar_key_denial", "suspect_id": "omar", "clue_id": "key_hook", "statement_id": "key", "explanation": "Omar's initials show he signed out the prop-room key."},
+        {"id": "omar_shipment_denial", "suspect_id": "omar", "clue_id": "hidden_label", "statement_id": "shipment", "explanation": "The concealed collector label contradicts Omar's denial of a private shipment."},
+        {"id": "omar_buyer_denial", "suspect_id": "omar", "clue_id": "collector_note", "statement_id": "buyer", "explanation": "The collector's note is addressed directly to Omar."}
+      ],
+      "correct_connections": [
+        {"a": "prop_checkout", "b": "omar", "explanation": "The unlogged prop-room opening occurred during Omar's shift."},
+        {"a": "stage_log", "b": "omar", "explanation": "Omar added the unscheduled reset that created access to the prop room."},
+        {"a": "silver_dust", "b": "omar", "explanation": "Silver polish from the mask was found on Omar's gloves."},
+        {"a": "hidden_label", "b": "omar", "explanation": "The private shipping label used Omar's packing code."},
+        {"a": "key_hook", "b": "omar", "explanation": "Omar signed out the prop-room key during the reset."},
+        {"a": "collector_note", "b": "omar", "explanation": "The note confirms Omar planned to sell the mask."}
+      ],
+      "timeline_events": [
+        {"id": "rehearsal_ends", "text": "8:30 PM - The final rehearsal ends"},
+        {"id": "actor_leaves", "text": "8:42 PM - Lucia returns the mask and leaves for the lobby"},
+        {"id": "reset_logged", "text": "8:50 PM - Omar records an unrequested stage reset"},
+        {"id": "mask_packed", "text": "9:05 PM - The silver mask is packed beneath costume labels"},
+        {"id": "shipment_ready", "text": "9:20 PM - The collector parcel is moved to the loading bay"}
+      ],
+      "timeline_correct": ["rehearsal_ends", "actor_leaves", "reset_logged", "mask_packed", "shipment_ready"]
+    }
+  ]
+}

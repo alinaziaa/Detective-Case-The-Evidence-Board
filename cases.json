@@ -1,0 +1,342 @@
+{
+  "cases": [
+    {
+      "id": "missing_necklace",
+      "level": 1,
+      "title": "The Missing Necklace",
+      "difficulty": "Intermediate",
+      "description": "A diamond necklace vanished from a locked mansion bedroom.",
+      "solution_suspect": "guard",
+      "motive": "David planned to sell the necklace to settle a gambling debt.",
+      "hotspots": [
+        {"clue_id": "necklace", "name": "Empty Jewellery Box", "rect": [430, 350, 135, 90]},
+        {"clue_id": "broken_window", "name": "Bedroom Window", "rect": [1080, 110, 150, 130]},
+        {"clue_id": "footprints", "name": "Mud by the Window", "rect": [850, 420, 155, 90]},
+        {"clue_id": "key", "name": "Guard Station", "rect": [1110, 345, 145, 115]},
+        {"clue_id": "cctv", "name": "Hall CCTV Recorder", "rect": [780, 150, 125, 85]},
+        {"clue_id": "fingerprints", "name": "Necklace Drawer", "rect": [600, 345, 130, 85]}
+      ],
+      "clues": [
+        {"id": "necklace", "name": "Missing Necklace", "image": "clues/necklace.png", "description": "The locked bedroom's diamond necklace box is empty. The owner last saw the necklace at 21:00.", "location": "Owner's bedroom", "type": "Object", "related_suspects": ["guard"], "importance": "Critical", "explanation": "The theft occurred inside the locked room after the final sighting."},
+        {"id": "broken_window", "name": "Broken Window", "image": "clues/broken_window.png", "description": "A window latch is damaged, but the broken glass is outside the frame.", "location": "Bedroom window", "type": "Physical", "related_suspects": ["guard"], "importance": "High", "explanation": "Glass outside proves the damage was staged from inside. David claimed an intruder entered through the window."},
+        {"id": "footprints", "name": "Muddy Footprints", "image": "clues/footprints.png", "description": "Fresh muddy prints lead away from the window toward the east service corridor.", "location": "Bedroom courtyard", "type": "Trace", "related_suspects": ["guard"], "importance": "High", "explanation": "The pattern matches David's service boots and leads toward his station."},
+        {"id": "key", "name": "Missing Security Key", "image": "clues/key.png", "description": "David's master key is missing from his station. Its inventory number matches the bedroom door.", "location": "Security station", "type": "Document", "related_suspects": ["guard"], "importance": "Critical", "explanation": "Only David had access to the master key that opened the bedroom door."},
+        {"id": "cctv", "name": "CCTV Recording", "image": "clues/cctv.png", "description": "At 21:35, David enters the east corridor while Sarah is seen cleaning the west wing.", "location": "Hall CCTV recorder", "type": "Digital", "related_suspects": ["guard", "maid"], "importance": "Critical", "explanation": "The recording places David in the corridor and removes Sarah from the escape route."},
+        {"id": "fingerprints", "name": "Fingerprints", "image": "clues/fingerprints.png", "description": "The necklace drawer carries David's clear partial print and no visible Michael print.", "location": "Owner's bedroom", "type": "Forensic", "related_suspects": ["guard"], "importance": "Critical", "explanation": "David handled the necklace drawer directly rather than stealing it through a window."}
+      ],
+      "suspects": [
+        {"id": "maid", "name": "Sarah", "occupation": "Maid", "profile": "Long-serving house maid who knows the family's routine.", "motive": "None: she has no known debt or reason to steal.", "alibi": "Cleaning the west wing from 21:20 to 22:00.", "image": "suspects/maid.png", "contradiction_evidence": []},
+        {"id": "guard", "name": "David", "occupation": "Security Guard", "profile": "Night guard responsible for doors, keys, and CCTV.", "motive": "A large gambling debt may have driven him to sell the necklace.", "alibi": "Claims he remained at the security station and an intruder escaped through the window.", "image": "suspects/guard.png", "contradiction_evidence": ["broken_window", "key", "cctv", "fingerprints", "footprints"]},
+        {"id": "friend", "name": "Michael", "occupation": "Owner's Friend", "profile": "A frequent guest who arrived for dinner and left before midnight.", "motive": "Publicly jealous of the owner's wealth, but CCTV and doors do not support an opportunity.", "alibi": "In the dining room during the theft and left at 22:10.", "image": "suspects/friend.png", "contradiction_evidence": []}
+      ],
+      "questions": [
+        {"id": "where_were_you", "text": "Where were you when the necklace disappeared?", "responses": {"maid": "I was cleaning the west wing and did not leave it.", "guard": "I was at my station watching the monitors.", "friend": "I was in the dining room waiting for the owner."}},
+        {"id": "window", "text": "What do you know about the broken window?", "responses": {"maid": "I saw no one near that window.", "guard": "It is proof an intruder entered outside.", "friend": "The window was already damaged when I passed it."}},
+        {"id": "master_key", "text": "Was anyone missing a master key?", "responses": {"maid": "Only the guard normally carries the master set.", "guard": "My key vanished during the incident.", "friend": "David showed me his key earlier."}},
+        {"id": "movements", "text": "Did you move through the east corridor?", "responses": {"maid": "No. CCTV should show me in the west wing.", "guard": "No, I stayed near the security station.", "friend": "I did not go near it."}}
+      ],
+      "contradictions": [
+        {"id": "guard_window", "suspect_id": "guard", "clue_id": "broken_window", "statement_id": "window", "explanation": "David's 'intruder entered' claim conflicts with outward-facing glass and staged damage."},
+        {"id": "guard_key", "suspect_id": "guard", "clue_id": "key", "statement_id": "master_key", "explanation": "The missing master key gives David direct access to the bedroom."},
+        {"id": "guard_cctv", "suspect_id": "guard", "clue_id": "cctv", "statement_id": "where_were_you", "explanation": "CCTV places David in the east corridor, contradicting his station alibi."},
+        {"id": "guard_cctv_movements", "suspect_id": "guard", "clue_id": "cctv", "statement_id": "movements", "explanation": "CCTV proves David did move through the east corridor."},
+        {"id": "guard_fingerprints", "suspect_id": "guard", "clue_id": "fingerprints", "statement_id": "where_were_you", "explanation": "David's print in the bedroom disproves a station-only alibi."},
+        {"id": "guard_footprints", "suspect_id": "guard", "clue_id": "footprints", "statement_id": "window", "explanation": "Boot prints toward the east corridor contradict an outside intruder route."}
+      ],
+      "correct_connections": [
+        {"a": "necklace", "b": "guard", "explanation": "David's missing master key allowed him access to the necklace."},
+        {"a": "key", "b": "guard", "explanation": "The inventory-matched master key was assigned to David."},
+        {"a": "fingerprints", "b": "guard", "explanation": "David's partial print identifies him as the person who handled the drawer."},
+        {"a": "cctv", "b": "guard", "explanation": "CCTV places David in the east corridor at the relevant time."},
+        {"a": "footprints", "b": "guard", "explanation": "The print pattern matches David's guard boots."},
+        {"a": "broken_window", "b": "guard", "explanation": "The staged window is consistent with David creating a false intruder trail."},
+        {"a": "cctv", "b": "maid", "explanation": "CCTV supports Sarah's west-wing alibi."},
+        {"a": "cctv", "b": "friend", "explanation": "CCTV coverage helps verify the corridor and dining-room access timeline."}
+      ],
+      "timeline_events": [
+        {"id": "sighting", "text": "21:00 - Owner last sees the necklace"},
+        {"id": "window", "text": "21:20 - Bedroom window is damaged"},
+        {"id": "david_corridor", "text": "21:35 - David enters east corridor"},
+        {"id": "discovery", "text": "22:00 - Necklace discovered missing"},
+        {"id": "friend_leave", "text": "22:10 - Michael leaves the mansion"}
+      ],
+      "timeline_correct": ["sighting", "window", "david_corridor", "discovery", "friend_leave"]
+    },
+    {
+      "id": "murder_room_302",
+      "level": 2,
+      "title": "Murder in Room 302",
+      "difficulty": "Advanced",
+      "description": "A businessman was found dead in Room 302. What looked like a natural death may have been murder.",
+      "background": "background/level_2_hotel_room.png",
+      "investigation_mode": "click_collect",
+      "solution_suspect": "michael",
+      "motive": "Michael murdered his business partner to take control of their company and hide a major financial fraud.",
+      "solution_summary": "Michael's call, Room 302 keycard entry, matching fingerprint, and James's sighting contradict his claim that he left at 9:00 PM.",
+      "hotspots": [
+        {"clue_id": "broken_glass", "name": "Broken Glass", "rect": [345, 405, 100, 75]},
+        {"clue_id": "medicine_bottle", "name": "Medicine Bottle", "rect": [120, 265, 85, 75]},
+        {"clue_id": "hotel_keycard", "name": "Hotel Keycard", "rect": [1160, 410, 95, 75]},
+        {"clue_id": "phone_record", "name": "Phone Record", "rect": [250, 270, 95, 75]},
+        {"clue_id": "stopped_watch", "name": "Stopped Watch", "rect": [280, 430, 80, 65]},
+        {"clue_id": "glass_fingerprint", "name": "Glass Fingerprint", "rect": [450, 415, 90, 70]}
+      ],
+      "clues": [
+        {"id": "broken_glass", "name": "Broken Glass", "image": "clues/broken_glass.png", "description": "A drinking glass shattered beside the bed. The scatter pattern and nearby marks suggest a brief struggle.", "analysis": "The scene was disturbed shortly before the victim died; it does not fit a quiet, natural passing.", "location": "Beside the bed", "type": "Physical", "related_suspects": ["michael"], "importance": "High", "explanation": "The struggle is consistent with the victim confronting Michael in the room."},
+        {"id": "medicine_bottle", "name": "Medicine Bottle", "image": "clues/medicine_botel.png", "description": "The bottle contains an unusual fast-acting substance not listed in the victim's prescription.", "analysis": "The unfamiliar substance could explain why the death first appeared natural. The bottle was brought into the room shortly before the incident.", "location": "Writing desk", "type": "Chemical", "related_suspects": ["michael"], "importance": "Critical", "explanation": "The bottle provides a likely murder method rather than a natural cause of death."},
+        {"id": "hotel_keycard", "name": "Hotel Keycard", "image": "clues/hotel_keycard.png", "description": "The electronic lock log records Michael's partner keycard opening Room 302 at 9:25 PM.", "analysis": "This timestamp places Michael in the victim's room five minutes before the watch stopped, contradicting his claim that he left at 9:00 PM.", "location": "Room 302 door", "type": "Access record", "related_suspects": ["michael"], "importance": "Critical", "explanation": "A logged keycard entry gives Michael direct access at the time of the murder."},
+        {"id": "phone_record", "name": "Phone Record", "image": "clues/phone_record.png", "description": "At 9:15 PM, the victim's Room 302 handset called Michael's registered mobile. Hotel network records place his phone on the third floor.", "analysis": "The hotel network record places Michael at the hotel after he claims he left. James independently reports seeing him on the third floor at 9:20 PM.", "location": "Victim's phone", "type": "Digital record", "related_suspects": ["michael"], "importance": "High", "explanation": "The call and hotel network record contradict Michael's claim that he left at 9:00 PM."},
+        {"id": "stopped_watch", "name": "Stopped Watch", "image": "clues/stopped_watch.png", "description": "The victim's watch stopped at 9:30 PM, likely during the struggle.", "analysis": "The watch sets the approximate time of the fatal confrontation, five minutes after Michael entered the room.", "location": "Victim's wrist", "type": "Timeline evidence", "related_suspects": ["michael"], "importance": "High", "explanation": "The time aligns with Michael's 9:25 PM entry and the struggle evidence."},
+        {"id": "glass_fingerprint", "name": "Glass Fingerprint", "image": "clues/glass_fingerprint.png", "description": "A clear fingerprint on the broken glass matches Michael.", "analysis": "Michael handled the glass during the struggle, placing him physically at the scene.", "location": "Broken glass beside the bed", "type": "Forensic", "related_suspects": ["michael"], "importance": "Critical", "explanation": "The fingerprint links Michael directly to the disturbed scene."}
+      ],
+      "suspects": [
+        {"id": "robert", "name": "Robert", "occupation": "Hotel Manager", "profile": "The manager on duty who oversees room access and guest complaints.", "motive": "He feared the hotel's reputation would suffer if a guest death became a scandal.", "alibi": "He was at the front desk during the critical period.", "statement": "I did not know anything about the incident.", "image": "suspects/robert.png"},
+        {"id": "michael", "name": "Michael", "occupation": "Business Partner", "profile": "The victim's business partner, with access to the victim's schedule and hotel room.", "motive": "He wanted control of the company and needed to conceal financial fraud.", "alibi": "He claims he left the hotel at 9:00 PM.", "statement": "I left the hotel at 9:00 PM.", "image": "suspects/micheal.png"},
+        {"id": "james", "name": "James", "occupation": "Waiter", "profile": "A room-service waiter working on the third floor that evening.", "motive": "He had no known connection to the victim's business or finances.", "alibi": "He was delivering room service on the third floor.", "statement": "I saw Michael on the third floor at 9:20 PM.", "image": "suspects/james.png"}
+      ],
+      "questions": [
+        {"id": "incident", "text": "What do you know about the incident?", "responses": {"robert": "I did not know anything about the incident.", "michael": "I left the hotel at 9:00 PM.", "james": "I saw Michael on the third floor at 9:20 PM."}},
+        {"id": "alibi", "text": "Where were you after 9:00 PM?", "responses": {"robert": "I was at the front desk.", "michael": "I had already left the hotel.", "james": "I was working on the third floor."}},
+        {"id": "keycard", "text": "Did you enter Room 302?", "responses": {"robert": "I only used the manager's master key for routine checks.", "michael": "No. I never went into Room 302.", "james": "I delivered a tray to another room, not 302."}},
+        {"id": "glass", "text": "Did you handle the broken glass?", "responses": {"robert": "I stayed in the lobby after the alarm.", "michael": "I never entered the room.", "james": "I did not go inside Room 302."}},
+        {"id": "medicine", "text": "Do you recognize the medicine bottle?", "responses": {"robert": "It was not supplied by the hotel.", "michael": "I do not know how it got there.", "james": "I did not bring medicine to the room."}}
+      ],
+      "initial_question_id": "incident",
+      "contradictions": [
+        {"id": "michael_phone_alibi", "suspect_id": "michael", "clue_id": "phone_record", "statement_id": "alibi", "explanation": "The 9:15 PM call with the victim shows Michael was still involved after he says he left at 9:00 PM."},
+        {"id": "michael_keycard_alibi", "suspect_id": "michael", "clue_id": "hotel_keycard", "statement_id": "alibi", "explanation": "The Room 302 lock log records Michael entering at 9:25 PM, well after his claimed departure."},
+        {"id": "michael_keycard_room", "suspect_id": "michael", "clue_id": "hotel_keycard", "statement_id": "keycard", "explanation": "Michael denies entering Room 302, but his keycard opened its door at 9:25 PM."},
+        {"id": "michael_fingerprint", "suspect_id": "michael", "clue_id": "glass_fingerprint", "statement_id": "glass", "explanation": "Michael says he never entered the room, but his fingerprint is on glass from the struggle."},
+        {"id": "michael_medicine", "suspect_id": "michael", "clue_id": "medicine_bottle", "statement_id": "medicine", "explanation": "The unusual substance and evidence placing Michael in the room contradict his denial of involvement."},
+        {"id": "michael_witness", "suspect_id": "michael", "clue_id": "phone_record", "statement_id": "incident", "explanation": "The phone and hotel network records place Michael at the hotel after his claimed 9:00 PM departure; James independently saw him at 9:20 PM."}
+      ],
+      "correct_connections": [
+        {"a": "broken_glass", "b": "michael", "explanation": "The glass was shattered during the struggle in Michael's visit; the separate fingerprint evidence directly links him to it."},
+        {"a": "medicine_bottle", "b": "michael", "explanation": "The bottle suggests the murder method, while Michael's access and motive link him to its use."},
+        {"a": "hotel_keycard", "b": "michael", "explanation": "Michael's keycard opened Room 302 at 9:25 PM."},
+        {"a": "phone_record", "b": "michael", "explanation": "Michael called the victim at 9:15 PM, contradicting his departure story."},
+        {"a": "stopped_watch", "b": "michael", "explanation": "The watch stopped five minutes after Michael entered Room 302."},
+        {"a": "glass_fingerprint", "b": "michael", "explanation": "Michael's fingerprint directly links him to the broken glass and struggle."}
+      ],
+      "timeline_events": [
+        {"id": "call", "text": "9:15 PM - Victim receives a call from Michael"},
+        {"id": "sighting", "text": "9:20 PM - James sees Michael on the third floor"},
+        {"id": "keycard", "text": "9:25 PM - Michael's keycard opens Room 302"},
+        {"id": "watch", "text": "9:30 PM - Victim's watch stops"}
+      ],
+      "timeline_correct": ["call", "sighting", "keycard", "watch"]
+    },
+    {
+      "id": "disappearing_student",
+      "level": 3,
+      "title": "The Disappearing Student",
+      "difficulty": "Investigation",
+      "description": "Ahmed has vanished. Search the classroom and library, question the people who know him, and reconstruct his last day.",
+      "background": "background/level3_classroom.png",
+      "investigation_mode": "click_collect",
+      "solution_suspect": "bilal",
+      "motive": "Bilal arranged a secret meeting with Ahmed, then helped him leave after a disagreement and lied to conceal his involvement.",
+      "solution_summary": "Bilal arranged a secret meeting with Ahmed. After a disagreement, Bilal helped Ahmed leave for another city. Bilal then lied about meeting Ahmed to hide his involvement. Ahmed is eventually found safe, and the mystery is solved.",
+      "locations": {
+        "classroom": {
+          "name": "University Classroom",
+          "background": "background/level3_classroom.png"
+        },
+        "library": {
+          "name": "University Library",
+          "background": "background/level3_library.png"
+        }
+      },
+      "hotspots": [
+        {"clue_id": "torn_diary", "name": "Ahmed's desk", "location": "classroom", "rect": [230, 320, 100, 82]},
+        {"clue_id": "mobile_messages", "name": "Classroom phone", "location": "classroom", "rect": [575, 370, 96, 76]},
+        {"clue_id": "university_cctv", "name": "Gate security monitor", "location": "classroom", "rect": [1010, 170, 105, 78]},
+        {"clue_id": "library_card", "name": "Library return desk", "location": "library", "rect": [220, 360, 100, 76]},
+        {"clue_id": "bus_ticket", "name": "Reading table", "location": "library", "rect": [620, 340, 100, 76]},
+        {"clue_id": "hidden_note", "name": "Old library shelf", "location": "library", "rect": [990, 260, 100, 78]}
+      ],
+      "clues": [
+        {
+          "id": "torn_diary",
+          "name": "Torn Diary",
+          "image": "clues/torn_diary.png",
+          "description": "Ahmed wrote, \"I cannot trust him anymore.\"",
+          "analysis": "The diary shows Ahmed had become worried about someone close to him.",
+          "location": "University Classroom",
+          "type": "Personal note",
+          "related_suspects": ["bilal"],
+          "importance": "Important",
+          "explanation": "Ahmed's concern points toward someone in his close circle."
+        },
+        {
+          "id": "mobile_messages",
+          "name": "Mobile Messages",
+          "image": "clues/mobile_messages.png",
+          "description": "Messages from Bilal ask Ahmed to meet him at the library.",
+          "analysis": "Bilal arranged a private meeting, contradicting his claim that he did not see Ahmed that day.",
+          "location": "University Classroom",
+          "type": "Digital evidence",
+          "related_suspects": ["bilal"],
+          "importance": "Critical",
+          "explanation": "The messages place Bilal in contact with Ahmed and establish the secret meeting."
+        },
+        {
+          "id": "university_cctv",
+          "name": "University CCTV",
+          "image": "clues/university_cctv.png",
+          "description": "University gate footage shows Ahmed and Bilal together.",
+          "analysis": "The recording directly contradicts Bilal's statement that he did not see Ahmed that day.",
+          "location": "University Gate Security Area",
+          "type": "Video evidence",
+          "related_suspects": ["bilal"],
+          "importance": "Critical",
+          "explanation": "CCTV confirms Bilal and Ahmed met near the university gate."
+        },
+        {
+          "id": "library_card",
+          "name": "Library Card",
+          "image": "clues/library_card.png",
+          "description": "Ahmed's university library card was found in the library.",
+          "analysis": "The card confirms Ahmed visited the library before he disappeared.",
+          "location": "University Library",
+          "type": "Personal item",
+          "related_suspects": ["ahmed"],
+          "importance": "Important",
+          "explanation": "Ahmed's card places him at the library, where Bilal had asked him to meet."
+        },
+        {
+          "id": "bus_ticket",
+          "name": "Bus Ticket",
+          "image": "clues/bus_ticket.png",
+          "description": "A bus ticket was purchased using Ahmed's name.",
+          "analysis": "The ticket suggests Ahmed may have travelled to another city and helps explain how he left.",
+          "location": "University Library",
+          "type": "Travel record",
+          "related_suspects": ["ahmed"],
+          "importance": "Important",
+          "explanation": "The ticket supports the conclusion that Ahmed left town and was ultimately found safe."
+        },
+        {
+          "id": "hidden_note",
+          "name": "Hidden Note",
+          "image": "clues/hidden_note.png",
+          "description": "The note says, \"Meet me at the old library... - B\"",
+          "analysis": "The initial and meeting request link the secret arrangement to Bilal.",
+          "location": "University Library",
+          "type": "Written message",
+          "related_suspects": ["bilal"],
+          "importance": "Critical",
+          "explanation": "The signed note confirms Bilal arranged a secret meeting with Ahmed."
+        }
+      ],
+      "suspects": [
+        {
+          "id": "ahmed",
+          "name": "Ahmed",
+          "occupation": "Missing Student",
+          "profile": "A university student who disappeared after class. His diary and belongings help trace his final movements.",
+          "motive": "Ahmed is the missing student, not a suspect.",
+          "alibi": "His last movements are being reconstructed from the evidence.",
+          "statement": "I went to the library to meet Bilal.",
+          "image": "suspects/ahmed.png",
+          "accusable": false
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "occupation": "Best Friend",
+          "profile": "Ahmed's close friend. He claims he did not meet Ahmed that day, but arranged a secret meeting with him.",
+          "motive": "He concealed his involvement in Ahmed's departure after their disagreement.",
+          "alibi": "He claims he did not see Ahmed that day.",
+          "statement": "I did not see Ahmed that day.",
+          "image": "suspects/bilal.png"
+        },
+        {
+          "id": "hina",
+          "name": "Hina",
+          "occupation": "Classmate",
+          "profile": "A classmate who saw Ahmed and Bilal together near the university gate.",
+          "motive": "No evidence suggests Hina was involved.",
+          "alibi": "She was at the university and saw the two friends near the gate.",
+          "statement": "I saw Ahmed and Bilal together near the university gate.",
+          "image": "suspects/hina.png"
+        },
+        {
+          "id": "mr_kamal",
+          "name": "Mr. Kamal",
+          "occupation": "Teacher",
+          "profile": "Ahmed's teacher, who can confirm his attendance and when he left class.",
+          "motive": "No evidence suggests Mr. Kamal was involved.",
+          "alibi": "He remained at the university after class.",
+          "statement": "Ahmed left the university after class.",
+          "image": "suspects/mr_kamal.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": "meeting",
+          "text": "Did you meet Ahmed that day?",
+          "responses": {
+            "ahmed": "I went to the library to meet Bilal.",
+            "bilal": "I did not see Ahmed that day.",
+            "hina": "I saw Ahmed and Bilal together near the university gate.",
+            "mr_kamal": "Ahmed left the university after class."
+          }
+        },
+        {
+          "id": "library",
+          "text": "What do you know about the library?",
+          "responses": {
+            "ahmed": "I visited the library before I left.",
+            "bilal": "I did not arrange to meet Ahmed there.",
+            "hina": "I saw them near the gate, then they headed toward the library.",
+            "mr_kamal": "Ahmed sometimes studied in the university library."
+          }
+        },
+        {
+          "id": "last_attendance",
+          "text": "When did you last see Ahmed?",
+          "responses": {
+            "ahmed": "I met Bilal after class.",
+            "bilal": "I did not meet him that day.",
+            "hina": "I saw Ahmed and Bilal together near the university gate.",
+            "mr_kamal": "Ahmed attended class and left after the lesson."
+          }
+        }
+      ],
+      "initial_question_id": "meeting",
+      "contradictions": [
+        {
+          "id": "bilal_cctv_denial",
+          "suspect_id": "bilal",
+          "clue_id": "university_cctv",
+          "statement_id": "meeting",
+          "explanation": "The gate CCTV shows Bilal with Ahmed, contradicting his denial."
+        },
+        {
+          "id": "bilal_messages_denial",
+          "suspect_id": "bilal",
+          "clue_id": "mobile_messages",
+          "statement_id": "meeting",
+          "explanation": "Bilal's messages arranging a library meeting contradict his denial."
+        }
+      ],
+      "correct_connections": [
+        {"a": "mobile_messages", "b": "bilal", "explanation": "Bilal's messages show he arranged a secret meeting with Ahmed."},
+        {"a": "university_cctv", "b": "bilal", "explanation": "The gate footage shows Bilal with Ahmed, contradicting his statement."},
+        {"a": "hidden_note", "b": "bilal", "explanation": "The signed note links Bilal to the secret library meeting."},
+        {"a": "torn_diary", "b": "bilal", "explanation": "Ahmed's diary shows he had lost trust in someone close to him; Bilal's other evidence identifies who."},
+        {"a": "library_card", "b": "ahmed", "explanation": "Ahmed's library card confirms he visited the library."},
+        {"a": "bus_ticket", "b": "ahmed", "explanation": "The ticket suggests Ahmed travelled to another city using his own name."}
+      ],
+      "timeline_events": [
+        {"id": "diary", "text": "Ahmed writes a suspicious message in his diary."},
+        {"id": "message", "text": "Bilal sends Ahmed a message asking to meet at the library."},
+        {"id": "library_visit", "text": "Ahmed visits the university library."},
+        {"id": "gate_meeting", "text": "Ahmed and Bilal meet near the university gate."},
+        {"id": "bus_ticket_event", "text": "A bus ticket is purchased using Ahmed's name."}
+      ],
+      "timeline_correct": ["diary", "message", "library_visit", "gate_meeting", "bus_ticket_event"]
+    }
+  ]
+}

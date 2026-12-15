@@ -1,0 +1,54 @@
+{
+  "current_case": "velvet_mask",
+  "discovered_clues": [
+    "collector_note",
+    "hidden_label",
+    "key_hook",
+    "prop_checkout",
+    "silver_dust",
+    "stage_log"
+  ],
+  "interviewed_suspects": [],
+  "challenged_statements": [],
+  "connections": [],
+  "board_positions": {},
+  "timeline_arrangement": [
+    "shipment_ready",
+    "mask_packed",
+    "reset_logged",
+    "actor_leaves",
+    "rehearsal_ends"
+  ],
+  "contradictions": [],
+  "score": 90,
+  "timeline_complete": false,
+  "current_location": "classroom",
+  "unlocked_cases": [
+    "clocktower_chime",
+    "disappearing_student",
+    "glasshouse_orchid",
+    "harbor_lens",
+    "last_transmission",
+    "missing_necklace",
+    "moonstone_gallery",
+    "murder_room_302",
+    "observatory_cipher",
+    "velvet_mask"
+  ],
+  "completed_cases": [
+    "clocktower_chime",
+    "disappearing_student",
+    "glasshouse_orchid",
+    "harbor_lens",
+    "last_transmission",
+    "missing_necklace",
+    "moonstone_gallery",
+    "murder_room_302",
+    "observatory_cipher",
+    "velvet_mask"
+  ],
+  "music_volume": 0.35,
+  "sfx_volume": 0.65,
+  "hints_used": 0,
+  "wrong_attempts": 1
+}
